@@ -1,239 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.6</version>
-        <relativePath/> <!-- lookup parent from repository -->
-    </parent>
+
     <groupId>org.example</groupId>
-    <artifactId>grpc2</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <packaging>war</packaging>
-    <name>grpc2</name>
-    <description>grpc2</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
+    <artifactId>soa</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
     <properties>
-        <java.version>21</java.version>
-        <grpc.version>1.77.1</grpc.version>
-        <protobuf-java.version>4.33.4</protobuf-java.version>
-        <spring-grpc.version>1.0.3</spring-grpc.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <grpc.version>1.62.2</grpc.version>
+        <protobuf.version>3.25.1</protobuf.version>
     </properties>
+
     <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-webmvc</artifactId>
-        </dependency>
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
             <version>20240303</version>
         </dependency>
+
         <dependency>
             <groupId>io.grpc</groupId>
-            <artifactId>grpc-services</artifactId>
+            <artifactId>grpc-netty-shaded</artifactId>
+            <version>${grpc.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.springframework.grpc</groupId>
-            <artifactId>spring-grpc-client-spring-boot-starter</artifactId>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-protobuf</artifactId>
+            <version>${grpc.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.springframework.grpc</groupId>
-            <artifactId>spring-grpc-server-spring-boot-starter</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-tomcat</artifactId>
-            <scope>provided</scope>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-stub</artifactId>
+            <version>${grpc.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.grpc</groupId>
-            <artifactId>spring-grpc-test</artifactId>
-            <scope>test</scope>
+            <groupId>javax.annotation</groupId>
+            <artifactId>javax.annotation-api</artifactId>
+            <version>1.3.2</version>
         </dependency>
     </dependencies>
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.springframework.grpc</groupId>
-                <artifactId>spring-grpc-dependencies</artifactId>
-                <version>${spring-grpc.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <build>
+        <extensions>
+            <extension>
+                <groupId>kr.motd.maven</groupId>
+                <artifactId>os-maven-plugin</artifactId>
+                <version>1.7.1</version>
+            </extension>
+        </extensions>
         <plugins>
             <plugin>
-                <groupId>io.github.ascopes</groupId>
+                <groupId>org.xolstice.maven.plugins</groupId>
                 <artifactId>protobuf-maven-plugin</artifactId>
-                <version>4.0.3</version>
+                <version>0.6.1</version>
                 <configuration>
-                    <protoc>${protobuf-java.version}</protoc>
-                    <binaryMavenPlugins>
-                        <binaryMavenPlugin>
-                            <groupId>io.grpc</groupId>
-                            <artifactId>protoc-gen-grpc-java</artifactId>
-                            <version>${grpc.version}</version>
-                            <options>@generated=omit</options>
-                        </binaryMavenPlugin>
-                    </binaryMavenPlugins>
+                    <protocArtifact>com.google.protobuf:protoc:${protobuf.version}:exe:${os.detected.classifier}</protocArtifact>
+                    <pluginId>grpc-java</pluginId>
+                    <pluginArtifact>io.grpc:protoc-gen-grpc-java:${grpc.version}:exe:${os.detected.classifier}</pluginArtifact>
                 </configuration>
                 <executions>
                     <execution>
-                        <id>generate</id>
                         <goals>
-                            <goal>generate</goal>
+                            <goal>compile</goal>
+                            <goal>compile-custom</goal>
                         </goals>
                     </execution>
                 </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
 
 </project>
-
-<!-- package rest;
-
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
-import java.io.*;
-import java.net.*;
-import java.net.http.*;
-import java.security.NoSuchAlgorithmException;
-
-
-public class Hmac {
-    public static void main(String[] args) throws Exception {
-        String studentCode = "B22DCCN588";
-        String qCode = "tZkCHNiu";
-        String ip = "http://36.50.135.242:2230";
-        String getURL = ip + "/api/rest/header?studentCode=" +studentCode
-                + "&qCode=" + qCode;
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(getURL))
-                .GET()
-                .build();
-        HttpResponse<String> response = client.send(
-                request,
-                HttpResponse.BodyHandlers.ofString()
-        );
-        System.out.println(response.body());
-        JSONObject responseObject = new JSONObject(response.body());
-        String requestId = responseObject.getString("requestId");
-        JSONObject data = responseObject.getJSONObject("data");
-        String nonce = data.getString("nonce");
-        JSONArray events = data.getJSONArray("events");
-        String signKey = data.getString("signingKey");
-
-        StringBuilder sb = new StringBuilder();
-        for(int i = 0; i < events.length(); i++) {
-            sb.append(events.getString(i));
-            if(i < events.length() - 1) {
-                sb.append("|");
-            }
-        }
-        String s = nonce + ":" + sb.toString() + ":" + studentCode;
-
-        String signature = hmac(s, signKey);
-
-        JSONObject ans = new JSONObject();
-        ans.put("studentCode", studentCode);
-        ans.put("qCode", qCode);
-        ans.put("requestId", requestId);
-
-        String postURL = ip + "/api/rest/header/submit";
-        HttpRequest submit = HttpRequest.newBuilder()
-                .uri(URI.create(postURL))
-                .POST(HttpRequest.BodyPublishers.ofString(ans.toString()))
-                .header("Content-Type", "application/json")
-                .header("X-Signature", signature)
-                .build();
-        HttpResponse<String> response1 = client.send(
-                submit,
-                HttpResponse.BodyHandlers.ofString()
-        );
-        System.out.println(response1.body());
-    }
-
-    public static String hmac(String payload, String signKey) throws Exception {
-        Mac mac = Mac.getInstance("HmacSHA256");
-        SecretKeySpec keySpec = new SecretKeySpec(
-                signKey.getBytes("UTF-8"),
-                "HmacSHA256"
-        );
-        mac.init(keySpec);
-        byte[] hmacBytes = mac.doFinal(payload.getBytes("UTF-8"));
-
-        StringBuilder sb = new StringBuilder();
-        for(byte x : hmacBytes) {
-            sb.append(String.format("%02x", x));
-        }
-        return sb.toString();
-
-    }
-} -->
-
-<!-- package org.example.grpc2;
-import GRPC.*;
-import io.grpc.*;
-import org.json.*;
-
-public class ObjectPhanLoai {
-    public static void main(String[] args) throws Exception {
-        String studentCode = "B22DCCN588";
-        String qCode = "Q7Zp0B0y";
-        String host = "36.50.135.242";
-        int port = 2240;
-
-        ManagedChannel channel = ManagedChannelBuilder.forAddress(host, port).usePlaintext().build();
-        JudgeServiceGrpc.JudgeServiceBlockingStub stub = JudgeServiceGrpc.newBlockingStub(channel);
-        JudgeRequest request = JudgeRequest.newBuilder()
-                .setStudentCode(studentCode)
-                .setQuestionAlias(qCode)
-                .build();
-        JudgeResponse response = stub.request(request);
-        String requestId = response.getRequestId();
-        JSONObject jsonObject = new JSONObject(response.getData());
-        double finalPrice = jsonObject.getDouble("price") *
-                (1 + jsonObject.getDouble("taxRate") / 100) - jsonObject.getDouble("discount");
-        SubmitRequest submitRequest = SubmitRequest.newBuilder()
-                .setRequestId(requestId)
-                .setStudentCode(studentCode)
-                .setQuestionAlias(qCode)
-                .setAnswer(String.format("%.2f", finalPrice))
-                .build();
-        SubmitResponse submitResponse = stub.submit(submitRequest);
-        System.out.println(submitResponse);
-    }
-} -->
